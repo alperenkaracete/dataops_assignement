@@ -101,3 +101,5 @@ docker compose exec postgres psql -U airflow -d traindb \
   -c "SELECT count(*) FROM public.clean_data_transactions;"   # 5941
 docker compose exec airflow-scheduler airflow dags list | grep dataops_repo
 ```
+
+Pipeline otomatik olarak main dalýna yapýlan her merge sonrasý çalýþýr.
