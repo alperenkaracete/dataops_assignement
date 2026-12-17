@@ -69,8 +69,7 @@ with DAG(
     @task
     def deploy_app_to_spark_client(**context):
         """Copy dataops_app/ of the current commit to spark_client (SFTP)."""
-        print(f"Bundle version (commit): {context['dag_run'].bundle_version}")
-        print(f"Local app dir: {LOCAL_APP_DIR}")
+        print(f"Local app dir (commit folder of the Git bundle): {LOCAL_APP_DIR}")
         ssh = SSHHook(ssh_conn_id=SSH_CONN_ID).get_conn()
         try:
             _, out, err = ssh.exec_command(f"mkdir -p {REMOTE_APP_DIR}")
