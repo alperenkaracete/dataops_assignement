@@ -21,13 +21,12 @@ STATE_VARIABLE = "last_deployed_commit"
 
 
 def current_commit(context):
-    sha = context["dag_run"].bundle_version
-    if sha:
-        return sha
-    # fallback: the commit of the checked-out bundle folder
-    return subprocess.check_output(
-        ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"], text=True
-    ).strip()
+    # The Git bundle checks every commit out to .../dag_bundles/<bundle>/versions/<commit sha>/dags/
+    repo_root = Path(__file__).resolve().parents[1]
+    if repo_root.parent.name == "versions":
+        return repo_root.name
+    # fallback: ask git for the commit of the checked-out folder
+    return subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "HEAD"], text=True).strip()
 
 
 with DAG(
